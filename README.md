@@ -23,6 +23,7 @@ Show **just the game you're playing** on your Discord profile, with no "GeForce 
 - **Status per game**: each game can remember its own Details and State
 - **Recent games**: your last 5 games as one-click chips under Search
 - **Game icons** next to game names (loaded from Discord)
+- **Play time**: see how long you've played each game, counted only while the game is detected
 - **Connection help**: a short checklist appears when the app can't reach Discord
 - **Discord disconnect alert**: if Discord closes, you get a warning and the app reconnects by itself
 - **Reset everything**: clear all saved data in one click
@@ -33,6 +34,10 @@ Show **just the game you're playing** on your Discord profile, with no "GeForce 
 - **Saved fixes list**: see and remove the corrections auto-detect remembers
 - **Pause**: hide your game from Discord in one click, or with **Ctrl+Alt+P** from anywhere
 - **Private games**: hide a game from Discord while the other games keep showing
+- **PC stats**: live CPU, RAM and GPU usage, in the tray menu and in its own window that refreshes every second
+- **Auto clicker**: clicks the mouse or presses a key at a set speed, with an optional click limit and keyboard shortcuts (Windows only)
+- **Keyboard shortcuts**: change them in the Shortcuts card
+- **About the developer**: support server, GitHub and Instagram links
 - **Theme**: dark, light, or match Windows
 - **Wallpaper**: set your own background, with colours that match the app
 - **Low PC mode**: a lighter interface for slow PCs, switched on automatically or by hand
@@ -131,6 +136,10 @@ Switch on **Friend-safe mode** (under the Preview, or in the tray menu) to hide 
 
 Type a Details and State, then click **Remember for this game**. From then on, that game starts with its own text, whether you pick it by hand with empty boxes or auto-detect finds it. Remembered games are listed under **Saved per game**, where you can remove them. Text you typed by hand is never copied onto a game that has its own saved status, and one game's saved status is never copied onto another. Switch **Auto-fill status per game** off in the **Behavior** card to ignore saved statuses.
 
+### Play time
+
+The app keeps a daily total of how long you've played each game. Time is counted only while the game is detected as running, either by auto-detect or by the game's launcher. Games you set by hand are not counted, and time doesn't count while you're paused.
+
 ### Pause when away
 
 In the **Behavior** card, turn on **Pause when away** and choose 5, 10, 15 or 30 minutes. If you stop using the keyboard and mouse for that long, your game is hidden from Discord. Move the mouse or press a key and it returns. If you paused yourself, it stays paused until you resume.
@@ -178,6 +187,39 @@ Pause is for the current session only. If you quit and reopen the app, it starts
 
 To turn off the Ctrl+Alt+P shortcut, switch off **Pause shortcut** in the **App** card. It's on by default.
 
+### PC stats
+
+Game Presence can show your PC's live load without opening Task Manager:
+
+- **Tray menu**: right-click the tray icon. The top of the menu shows your current **CPU**, **RAM** and **GPU** usage.
+- **PC stats window**: click **Open PC stats** in the tray menu. The window updates about once a second. If it's minimized, opening it again brings it back.
+
+### Auto clicker
+
+The **Auto clicker** card sits at the bottom of the app, under the developer section. It can click the mouse or press a key for you, over and over, at a speed you choose.
+
+Settings in the card:
+
+- **On** switch: start or stop the clicker.
+- **Mode**: **Mouse** (clicks with the left or right button) or **Key** (presses one key, A to Z, 0 to 9, Space, Enter, Tab or F1 to F12).
+- **Speed**: the interval between clicks or key presses, from 10 to 1000 ms.
+- **Click limit**: stop after this many clicks or presses. Set **0** to keep going until you stop it.
+
+Shortcuts (they work from anywhere, and can be changed in the **Shortcuts** card):
+
+- **Ctrl+Alt+K**: start or stop the auto clicker.
+- **Ctrl+Alt+X**: stop the auto clicker.
+
+Notes:
+
+- It only works on **Windows**.
+- Clicks and key presses go to whichever window is active, so click somewhere safe before you start it.
+- **Use it only where it's allowed.** Many games and online services forbid auto clickers and can ban accounts that use them. You are responsible for how you use it.
+
+### About the developer
+
+The **About the developer** card at the bottom of the app has links to the developer's **Support Discord server**, **GitHub** and **Instagram**. They open in your browser.
+
 ### Theme and wallpaper
 
 In the **Look** card:
@@ -195,6 +237,8 @@ If the app feels slow, set **Low PC mode** in the **Look** card:
 - **On** or **Off**: choose it yourself.
 
 It removes blur and animations so the app runs lighter. Your presence works the same either way.
+
+In Low PC mode, the cards and buttons can also become see-through, so your wallpaper shows through them. Use the opacity slider in the **Look** card to choose how much. At 0% everything except the wallpaper is fully transparent.
 
 ### Discord disconnect
 
@@ -235,7 +279,7 @@ If you never see them, check that Windows notifications are on for Game Presence
 ### Tray and start with Windows
 
 - Closing the window **keeps the app running in the tray** (bottom-right of your taskbar), so your presence stays up.
-- **Right-click the tray icon** to open the app, **pause** your presence, turn notifications or **Start with Windows** on or off, check for updates, or **Quit**.
+- **Right-click the tray icon** to see your **PC stats**, open the app or the **PC stats** window, **pause** your presence, turn **Friend-safe mode**, notifications or **Start with Windows** on or off, check for updates, or **Quit**.
 - **Start with Windows** launches the app hidden in the tray when you sign in. You can also switch it on in the **App** card.
 
 ### Updates
@@ -266,10 +310,14 @@ The app uses a single column in a small window and switches to two columns when 
 | "GeForce NOW" still shows next to my game | Turn off Discord integration in the GeForce NOW settings if it has that option, or hide it in Discord under **Settings → Activity Privacy**. |
 | Auto-detect shows nothing | The GeForce NOW window title doesn't include the game name. Pick the game manually. |
 | My game stays up after I quit it | Check the **GeForce NOW:** line at the top of the app. If it says "open, no game running" while you're in a game, the app can't tell when you leave. Click **Copy debug info** and report it. You can always press **Clear**. |
+| Play time doesn't go up | Play time only counts games detected by auto-detect or the launcher. Games you set by hand are not counted. |
+| The auto clicker doesn't click | Make sure it's on and the mode is set. Click into a safe window first, since clicks go to the active window. Some games and apps block simulated input. The auto clicker only works on Windows. |
+| The PC stats window is blank or stale | Close it and click **Open PC stats** in the tray menu again. |
 | The app is slow or laggy | Turn on **Low PC mode** in the **Look** card, and turn off **Reduce motion** only if you want it on. |
 | Discord connection lost | The app reconnects by itself every 15 seconds. Make sure the Discord desktop app is open and logged in. |
 | I don't get game-change notifications | Make sure **Notify on game change** is on, then check Windows **Settings → System → Notifications** and turn off Focus assist / Do not disturb. |
 | "Couldn't check for updates" | You may be offline, or no release exists yet. Try again later. |
+| The installer asks about uninstalling during an update from v1.6.9 | Uninstall v1.6.9 from **Installed apps** first (answer **No** if asked to keep the old settings only when prompted to remove them), then run the new installer. Updates from v1.7 onward don't ask. |
 | Windows or antivirus flags the installer | The installer is unsigned. See the SmartScreen steps above. |
 
 ## Uninstall
@@ -282,4 +330,4 @@ Open an issue on this repository and include what you were doing and what you sa
 
 ## Disclaimer
 
-Game Presence is an independent hobby project. It uses Discord's local app connection and Discord's public game list in a way that isn't officially documented, so Discord could change or block it at any time. Use it at your own risk.
+Game Presence is an independent hobby project. It uses Discord's local app connection and Discord's public game list in a way that isn't officially documented, so Discord could change or block it at any time. The auto clicker sends simulated mouse clicks and key presses, which many games and services don't allow. Use it at your own risk.
